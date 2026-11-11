@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aza-mobile-pwa-v26-8';
+const CACHE_NAME = 'aza-mobile-pwa-v26-9';
 const APP_SHELL = ['./', './index.html', './manifest.json', './aza-192.png', './aza-512.png', './aza-maskable-512.png', './aza-180.png', './aza-favicon.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -29,6 +29,16 @@ self.addEventListener('fetch', event => {
         }
       } catch (e) {}
       return (await caches.match(req)) || (await caches.match('./index.html')) || Response.error();
+    })());
+    return;
+  }
+  if (/manifest\.json$|\.png$/.test(url.pathname)) {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req, {cache: 'no-cache'});
+        if (fresh && fresh.ok) { const c = await caches.open(CACHE_NAME); c.put(req, fresh.clone()).catch(() => {}); return fresh; }
+      } catch (e) {}
+      return (await caches.match(req)) || Response.error();
     })());
     return;
   }
