@@ -1,5 +1,5 @@
-const CACHE_NAME = 'aza-mobile-pwa-v26-10-desktop2';
-const APP_SHELL = ['./', './index.html', './manifest.json', './native-bridge.js', './aza-192.png', './aza-512.png', './aza-maskable-512.png', './aza-180.png', './aza-favicon.png'];
+const CACHE_NAME = 'aza-mobile-pwa-v26-13';
+const APP_SHELL = ['./', './index.html', './manifest.json', './native-bridge.js'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -18,27 +18,17 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' || /index\.html$|manifest\.json$/.test(url.pathname)) {
     event.respondWith((async () => {
       try {
         const fresh = await fetch(req, {cache: 'no-cache'});
         if (fresh && fresh.ok) {
           const cache = await caches.open(CACHE_NAME);
-          cache.put('./index.html', fresh.clone()).catch(() => {});
+          cache.put(req.mode === 'navigate' ? './index.html' : req, fresh.clone()).catch(() => {});
           return fresh;
         }
       } catch (e) {}
       return (await caches.match(req)) || (await caches.match('./index.html')) || Response.error();
-    })());
-    return;
-  }
-  if (/manifest\.json$|\.png$/.test(url.pathname)) {
-    event.respondWith((async () => {
-      try {
-        const fresh = await fetch(req, {cache: 'no-cache'});
-        if (fresh && fresh.ok) { const c = await caches.open(CACHE_NAME); c.put(req, fresh.clone()).catch(() => {}); return fresh; }
-      } catch (e) {}
-      return (await caches.match(req)) || Response.error();
     })());
     return;
   }
