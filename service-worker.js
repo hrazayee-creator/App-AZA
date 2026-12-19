@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aza-mobile-pwa-v26-11';
+const CACHE_NAME = 'aza-mobile-pwa-v26-14-desktop-layout';
 const APP_SHELL = ['./', './index.html', './manifest.json', './native-bridge.js', './aza-192.png', './aza-512.png', './aza-maskable-512.png', './aza-180.png', './aza-favicon.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

@@ -249,6 +249,114 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8b
 .diag-row{padding:8px 11px;margin-top:6px;border-radius:10px;font-size:12px;line-height:1.8;background:#f3f6fb;border:1px solid var(--line)}
 .diag-row.ok{background:#e9f8f1;border-color:#bfe8d4;color:#0b7a56}
 .diag-row.bad{background:#ffecec;border-color:#f4c4c4;color:#b3261e}
+
+
+/* AZA desktop refinement v26.14 — responsive workspace; mobile layout remains intact */
+@media (min-width: 960px) {
+  html, body { min-height:100%; }
+  body { overflow-x:hidden; }
+  .appbar {
+    margin-right:232px;
+    width:calc(100% - 232px);
+    min-height:76px;
+    padding:14px 30px;
+    position:sticky;
+    top:0;
+  }
+  main {
+    width:calc(100% - 232px);
+    max-width:1500px;
+    margin:0 auto 0 0;
+    padding:30px clamp(24px,3vw,52px) 48px;
+  }
+  .bottomnav {
+    top:0;
+    right:0;
+    left:auto;
+    bottom:0;
+    width:232px;
+    min-height:100vh;
+    padding:96px 14px 20px;
+    display:flex;
+    align-items:stretch;
+    justify-content:flex-start;
+    background:linear-gradient(180deg,#11233d 0%,#172f53 100%)!important;
+    border:0!important;
+    border-left:1px solid #ffffff18!important;
+    box-shadow:-8px 0 28px #10213b18;
+    backdrop-filter:none;
+  }
+  .navinner {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    width:100%;
+    max-width:none;
+    padding:0;
+  }
+  .navitem {
+    width:100%;
+    min-height:48px;
+    padding:11px 14px;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:flex-start;
+    gap:13px;
+    text-align:right;
+    white-space:nowrap;
+    font-size:13px;
+    line-height:1.4;
+    color:#dce7f8!important;
+    border:1px solid transparent!important;
+    border-radius:12px!important;
+    background:transparent!important;
+  }
+  .navitem span { width:24px; flex:0 0 24px; font-size:20px; text-align:center; }
+  .navitem.active { color:#fff!important; background:#ffffff19!important; border-color:#ffffff20!important; box-shadow:inset -3px 0 0 #80a9ff; }
+  .navitem:hover { background:#ffffff12!important; }
+  .welcome { align-items:center; margin-bottom:24px; }
+  .welcome h1 { font-size:27px; letter-spacing:-.3px; }
+  .welcome p { font-size:13px; }
+  .date { font-size:12px; }
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .metrics .card { min-height:150px; padding:22px 24px; }
+  .metric-icon { width:44px; height:44px; font-size:22px; }
+  .metric-value { font-size:clamp(25px,2.1vw,34px); }
+  .section-head { margin-top:26px; margin-bottom:13px; }
+  .section-head h2 { font-size:17px; }
+  .quick-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .quick { min-height:112px; padding:20px 14px; }
+  .quick span { font-size:27px; }
+  .quick b { font-size:13px; }
+  .card { padding:21px; }
+  .page > .card, .page > details, .page > .settings-fold { margin-bottom:16px; }
+  .formrow { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .field input, .field select, .search { min-height:46px; }
+  .page .search { max-width:680px; }
+  #recentProducts.dashboard-product-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+  #recentProducts.dashboard-product-grid > .product { min-width:0; padding:13px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+  dialog { max-width:680px; max-height:88dvh; }
+  #invoiceModal { max-width:760px!important; }
+  .toast { right:250px; left:24px; }
+}
+@media (min-width: 960px) and (max-width: 1180px) {
+  .bottomnav { width:208px; }
+  .appbar { margin-right:208px; width:calc(100% - 208px); }
+  main { width:calc(100% - 208px); padding-right:22px; padding-left:22px; }
+}
+@media (max-width: 959px) {
+  .bottomnav { top:auto; right:0; left:0; bottom:0; width:100%; min-height:0; padding:4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .appbar { margin:0; width:100%; }
+  main { width:100%; margin:0 auto; }
+}
+/* Keep uploaded product/store images within their own frames without distortion */
+.picon img, .product img, .settings-logo, #storeLogoPreview {
+  max-width:100%;
+  object-fit:contain;
+}
+
 </style>
 </head>
 <body>
